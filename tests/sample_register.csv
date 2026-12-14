@@ -1,0 +1,11 @@
+Connection Status,Energy Source 1,Energy Source 2,Storage Capacity 1 (MWh),Already connected Registered Capacity (MW),Maximum Export Capacity (MW),Maximum Export Capacity (MVA),Date Connected
+Connected,Solar,,,0.25,0.2375,0.25,2014-05-01
+Connected,Solar,,,0.25,0.095,0.1,2021-03-10
+Connected,Solar,,,0.5,0,0,2023-06-01
+Connected,Solar,Wind,,0.3,0.1,0.1,2023-06-01
+Connected,Solar,,2,0.3,0.1,0.1,2024-06-01
+Accepted Not Yet Connected,Solar,,,0.4,0.1,0.1,
+Connected,Solar,,,1.5,0.5,0.5,2022-01-01
+Connected,Solar,,,0.2,0.19,data not applicable,2025-02-01
+Connected,Wind,,,0.2,0.1,0.1,2025-02-01
+Connected,Solar,,,0.1,0.5,0.5,2020-01-01
