@@ -11,7 +11,7 @@ Exported energy lost in an hour = max(0, solar output - on-site load - export li
 PVGIS v5.3, PVGIS-SARAH3, 14% system losses. Hourly data slightly understates clipping.
 
 Load profiles are copied from the original phase1/loss-model/pv_cap_losses.js. That script didn't
-record the commercial roof's panel size; see --calibrate-commercial.
+record the commercial roof's panel size; 280 kWp was found by --calibrate-commercial.
 """
 import argparse
 import json
@@ -48,8 +48,9 @@ def no_load(t):
 
 # Panel (DC) size of the commercial roof. The original script took DC and AC sizes as arguments and
 # didn't record the commercial DC size; the 230 kW figure is its AC (inverter) rating.
-# Run with --calibrate-commercial to find the DC size that reproduces 18-25 MWh (south 35deg).
-COMMERCIAL_DC_KWP = 230
+# Calibrated 14 Dec 2026 with --calibrate-commercial: 280 kWp reproduces the original's 18-25 MWh
+# (gives 18.8-26.7 MWh, south 35deg), and with it every other case matches the original within rounding.
+COMMERCIAL_DC_KWP = 280
 
 # name: (panel kWp, inverter AC kW, export limit kW, load profile)
 def cases(commercial_dc):

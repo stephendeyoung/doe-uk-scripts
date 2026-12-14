@@ -28,7 +28,7 @@ Every number comes from `estimates.py`.
 7. **Carbon: marginal emissions of 0.2–0.38 kgCO₂/kWh.** [Imperial College](https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/uk-epics/Machine-Learning-Explains-Negative-Spatial-Marginal-Emissions-Factors-in-Transmission-Constrained-Decarbonising-Power-Systems.pdf) finds 0.35–0.41 in southern England; 0.2 is an assumption for a cleaner grid in the 2030s. That gives 0.3–1.9 MtCO₂ a year.
 8. **Why it's an upper bound.**
    - It counts the full output of the held-back solar.
-   - If that solar is built with a fixed limit instead, only 2–11% of its output is lost on a roof limited to half its capacity, or about 60% at zero export (`loss_model.py`).
+   - If that solar is built with a fixed limit instead, only 2–9% of its output is lost on a roof limited to half its capacity, or about 55–60% at zero export (`loss_model.py`).
    - Some solar also gets through after network upgrades, and batteries absorb some of the surplus.
 
 ## Run
@@ -63,10 +63,9 @@ Eight sites have no connection date, so they are counted only in "All years".
 
 - **`estimates.py`:** run and checked.
 - **`register_shares.py`:** run on the NGED file in `data/` on 14 December 2026. It hasn't been run on Electricity North West's or Northern Powergrid's registers.
-- **`loss_model.py`:** run against PVGIS on 14 December 2026. Its load profiles are copied from the original `phase1/loss-model/pv_cap_losses.js`.
-  - **Cases with no on-site load reproduce the original:** a 6 kWp home limited to 3.68 kW loses 194–288 kWh a year, against 190–290 originally.
-  - **The commercial roof doesn't reproduce yet.** The original recorded only its 230 kW inverter rating, not its panel size. Run `python3 loss_model.py --calibrate-commercial`, pick the panel size that gives the original 18–25 MWh, and pass it with `--commercial-dc`.
-  - Until that's settled, treat the "2–11% of a half-limited roof's output" in step 8 above as provisional.
+- **`loss_model.py`:** run against PVGIS on 14 December 2026, and it reproduces the original model. Its load profiles are copied from the original `phase1/loss-model/pv_cap_losses.js`.
+  - The original recorded only the commercial roof's 230 kW inverter rating, not its panel size. `--calibrate-commercial` showed that 280 kWp of panels reproduces the original's 18–25 MWh (it gives 18.8–26.7 MWh), so that's now the default.
+  - With that size, every case matches the original within rounding. For example, the school roof at zero export loses 27.8–31.9 MWh facing south at 35° and 20.9–24.5 MWh facing east–west at 10°.
 
 ## Inputs that are assumptions, not measurements
 
